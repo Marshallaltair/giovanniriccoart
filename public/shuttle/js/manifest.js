@@ -1,0 +1,2 @@
+export const SIZES={"shuttle.json": 48822, "earth_day.jpg": 3211597, "earth_night.jpg": 563367, "earth_brc.jpg": 1686565, "cockpit.jpg": 1627646, "lab.jpg": 1122874, "decal.png": 127118, "fd_lm.jpg": 671291, "md_lm.jpg": 585543, "tn_lm.jpg": 214005, "lab_lm.jpg": 750880, "shuttle_1.json": 9781252, "shuttle_2.json": 9781252, "shuttle_3.json": 9781244};
+export const LE=[543.7, 579.5, 668.0, 757.1, 843.1, 920.5, 995.9, 1033.7, 1056.9, 1078.7, 1097.3, 1113.5, 1129.5, 1145.6, 1161.7, 1177.7, 1193.8, 1209.9, 1226.0, 1242.0, 1258.4, 1276.9, 1310.5, 1362.0];

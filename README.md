@@ -40,3 +40,20 @@ npm run build     # sito statico pronto da pubblicare in /dist
 - Il modulo contatti (`/api/contact`) è in `worker/index.js`: la cartella `functions/` è delle Cloudflare Pages e su un Worker non viene eseguita.
 - Le email richiedono la variabile segreta RESEND_API_KEY sul Worker: `npx wrangler secret put RESEND_API_KEY` (oppure Dashboard → Workers → giovanniriccoart → Settings → Variables and Secrets).
 - Non inserire mai la chiave Resend nel codice o nel repository. Dopo il deploy, verificare il form con un invio reale.
+
+## Esploratori 3D
+
+Pagine a sé, non collegate dalla home:
+
+- `public/piramide/` → https://giovanniriccoart.com/piramide/
+- `public/shuttle/` → https://giovanniriccoart.com/shuttle/
+
+Nascono come artefatti Claude ("Dentro la Grande Piramide", "Dentro lo Shuttle"). Per aggiungerne uno (o aggiornarlo):
+
+1. Copiare i file dell'artefatto in `public/<nome>/`, stessa struttura, percorsi relativi.
+2. La CSP in `public/_headers` blocca CDN, Google Fonts e script inline: togliere la `importmap`, cambiare
+   `from 'three'` in `from '/esploratori-lib/three/three.module.min.js'` e `from 'three/addons/…'` in `from '/esploratori-lib/three/…'`
+   (three 0.180; altri addon vanno copiati lì con lo stesso import), e i font in `/esploratori-lib/fonts/fonts.css`.
+3. Nell'`index.html`: `description`, `canonical`, meta `og:*` e un `og.jpg` 1200×630.
+4. Ogni file deve stare sotto i 25 MB (limite degli asset su Cloudflare Workers).
+5. Commit su `main`: Cloudflare pubblica da solo.
