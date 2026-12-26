@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Dentro il Mondo</title>
+<meta name="description" content="Quaranta monumenti da visitare in 3D: si gira il globo o si sfoglia l'album di francobolli, si sceglie un luogo e ci si entra, dal Colosseo al Taj Mahal, da Machu Picchu allo Space Shuttle in orbita.">
+<link rel="canonical" href="https://giovanniriccoart.com/mondo/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:title" content="Dentro il Mondo"><meta property="og:description" content="Quaranta monumenti da visitare in 3D: si gira il globo o si sfoglia l'album di francobolli, si sceglie un luogo e ci si entra, dal Colosseo al Taj Mahal, da Machu Picchu allo Space Shuttle in orbita.">
+<meta property="og:url" content="https://giovanniriccoart.com/mondo/"><meta property="og:image" content="https://giovanniriccoart.com/mondo/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preload" href="font/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/bolli.css">
+<style>
+body{background:#04080f}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#gl:active{cursor:grabbing}
+#pins{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.pin{position:absolute;left:0;top:0;width:0;height:0;visibility:hidden;z-index:2}.pin i{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;border:2.5px solid #fff;background:var(--ink)}.pin.sel{z-index:3}.pin.sel i{transform:scale(1.35);background:#fff}
+.pin span{position:absolute;left:14px;top:-14px;height:28px;padding:0 8px;display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:18px;line-height:1;font-weight:600;font-stretch:var(--stretto);background:#0b1433;color:#fff;pointer-events:auto}.pin.sx span{left:auto;right:14px}.pin.mute span{visibility:hidden}.pin.sel span{background:#fff;color:#0b1433}.pin b{font-weight:500;opacity:.75}
+.pin.orb i{left:-17px;top:-17px;width:34px;height:34px;display:grid;place-items:center}.pin.orb.sel svg{fill:#0b1433}.pin.orb svg{width:22px;height:22px;fill:#fff;display:block}.pin.orb span{left:22px}.pin.orb.sx span{right:22px}
+#head{position:fixed;left:28px;top:20px;pointer-events:none}#head h1{font-size:clamp(40px,5vw,74px);line-height:.86;text-shadow:0 0 22px #04080f}
+#cerca{position:fixed;right:24px;top:20px;height:52px;--r:2.6px;--m:7.8px;padding:0 18px;background:#fff;color:#14235a;font-size:22px;line-height:1;font-weight:700;font-stretch:var(--stretto);display:flex;align-items:center;gap:10px;-webkit-mask:radial-gradient(var(--r),#0000 97%,#000) round calc(var(--m)/-2) calc(var(--m)/-2)/var(--m) var(--m),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - var(--m)) calc(100% - var(--m));mask:radial-gradient(var(--r),#0000 97%,#000) round calc(var(--m)/-2) calc(var(--m)/-2)/var(--m) var(--m),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - var(--m)) calc(100% - var(--m))}#cerca span{font-weight:500}#cerca span:empty{display:none}
+/* foglio in basso: continenti, striscia di bolli, linea del tempo */
+.foglio{position:fixed;isolation:isolate;background:none!important}
+#dock{left:0;right:0;bottom:0;padding:12px 28px max(12px,env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,38vw);gap:4px 40px;align-items:center}
+#striscia{grid-column:1/-1;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:4px 28px 8px;margin:0 -28px;overscroll-behavior-x:contain}#striscia::-webkit-scrollbar{display:none}#striscia button{flex:none;--h:116px;transition:opacity .25s,transform .2s}#striscia .no{opacity:.22}@media(hover:hover){#striscia button:hover{transform:translateY(-5px)}}
+#tempo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 18px;align-items:center}#tempo output{font-weight:700;font-stretch:var(--stretto);font-size:30px;line-height:1;min-width:4.4em}#tempo small{font-size:17px;font-stretch:75%;white-space:nowrap}
+#asse{position:relative;height:44px}#asse input{position:absolute;inset:0;width:100%}#tacche{position:absolute;left:6px;right:6px;top:7px;height:9px}#tacche i{position:absolute;bottom:0;width:2px;margin-left:-1px;height:9px;background:#fff}#tacche i.no{opacity:.35}
+/* scheda di un luogo */
+#card{z-index:4;left:0;top:0;bottom:0;width:432px;padding:30px 34px 26px 32px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+#card .bolli{display:flex;gap:14px;align-items:flex-end}#card .bolli>*{--h:300px;transition:opacity .2s}#card .due>*{--h:158px}#card .tre>*{--h:112px}#card .bolli button:not([aria-pressed=true]){opacity:.45}@media(hover:hover){#card .bolli button:hover{opacity:1}}
+#card h2{font-size:58px}#card .dove{font-size:21px;font-stretch:75%;line-height:1.25;margin-top:8px;color:var(--acc);font-weight:500}#card .che{max-width:34em}#card .fai{display:flex;gap:22px;align-items:center}#card .azione{flex:1}
+@media(min-width:821px){body:has(#card:not([hidden])) #dock{left:426px}body:has(#card:not([hidden])) #dock #tempo{grid-template-columns:auto minmax(0,1fr)}body:has(#card:not([hidden])) #conta{display:none}}
+/* album */
+#lista{position:fixed;inset:0;z-index:5;overflow-y:auto;background:#101a3f;overscroll-behavior:contain}#lista header{position:sticky;top:0;z-index:2;background:#101a3f;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:0 28px;align-items:center;padding:14px 32px}#lista h2{font-size:44px}#lista header p{font-size:20px;font-stretch:75%}
+#testo{justify-self:end;width:min(360px,100%);height:48px;padding:0 14px;border:0;border-radius:0;background:#fff;color:#101a3f;font-size:19px;user-select:text;-webkit-user-select:text}#testo::placeholder{color:#56608a;opacity:1}
+.fascia{padding:34px 32px 44px;background:var(--fondo)}.fascia h3{font-size:clamp(44px,6vw,84px);line-height:.86;margin-bottom:26px}.fila{display:flex;flex-wrap:wrap;gap:30px 26px}
+.fila button{--h:196px;position:relative;width:min-content}.fila .fb{display:block}.fila button::before{content:"";position:absolute;left:-13px;right:-13px;top:calc(var(--h)*.76);height:calc(var(--h)*.24 + 9px);background:#ffffff24;border-top:1.5px solid #ffffff8c;z-index:1;pointer-events:none}
+.fila b{display:block;margin-top:17px;font-size:23px;line-height:1.02;font-weight:600;font-stretch:var(--stretto)}.fila small{display:block;margin-top:4px;font-size:16px;line-height:1.2;font-stretch:75%}#righe>p{padding:40px 32px;font-size:21px}
+/* dentro un luogo */
+#sala{position:fixed;inset:0;background:var(--ink);display:flex;flex-direction:column;z-index:9}#sala div{flex:none;height:50px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 16px}#sala b{font-size:21px;font-weight:700;font-stretch:var(--stretto);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sala iframe{flex:1;width:100%;border:0;display:block}
+#load{position:fixed;inset:0;background:#14235a;display:grid;place-content:center start;gap:14px;transition:opacity .6s;z-index:20;padding:9vw}#load.via{opacity:0;pointer-events:none}#load h2{font-size:clamp(84px,19vw,230px);line-height:.8}#load p{font-size:20px}
+@media(max-width:820px){#head{left:18px;top:max(14px,env(safe-area-inset-top,0px))}#cerca{right:14px;top:max(14px,env(safe-area-inset-top,0px))}
+#dock{padding:10px 18px max(8px,env(safe-area-inset-bottom,0px));display:block}#striscia{padding:4px 18px 8px;margin:0 -18px;gap:10px}#striscia button{--h:94px}.voci{margin:0 -18px;padding:0 18px}#tempo output{font-size:27px;min-width:4.2em}#tempo small{display:none}
+#card{top:auto;right:0;width:auto;padding:0 18px max(18px,env(safe-area-inset-bottom,0px));gap:14px;max-height:78vh}#card .bolli{margin-top:-62px;gap:10px}#card .bolli>*{--h:210px}#card .due{margin-top:-46px}#card .due>*{--h:146px}#card .tre{margin-top:-40px}#card .tre>*{--h:104px}#card h2{font-size:46px}#card .dove{font-size:19px;margin-top:5px}
+#lista header{grid-template-columns:auto minmax(0,1fr) auto;padding:10px 18px 12px;gap:4px 14px}#lista header .x{grid-column:3;grid-row:1}#lista h2{font-size:36px}#testo{grid-column:1/-1;grid-row:2;justify-self:stretch;width:100%}#lista header p{font-size:18px}.fascia{padding:26px 18px 34px}.fila{gap:24px 18px}.fila button{--h:132px}.fila button::before{left:-9px;right:-9px}.fila b{font-size:20px;margin-top:15px}.fila small{font-size:15px}}
+@media(max-height:760px) and (min-width:821px){#card .bolli>*{--h:220px}#card h2{font-size:44px}}
+</style></head><body>
+<canvas id="gl" aria-label="Globo terrestre con i monumenti"></canvas>
+<div id="pins"></div>
+<header id="head"><h1>Dentro<br>il Mondo</h1></header>
+<button id="cerca">Album <span id="visti"></span></button>
+<div id="dock" class="foglio su"><div id="zone" class="voci" role="group" aria-label="Continenti"></div>
+<div id="tempo"><output id="anno" for="quando">Oggi</output><div id="asse"><div id="tacche"></div><input id="quando" type="range" min="0" max="1000" value="1000" aria-label="Linea del tempo"></div><small id="conta"></small></div>
+<div id="striscia" role="group" aria-label="Luoghi in ordine di tempo"></div></div>
+<section id="card" class="foglio" hidden aria-live="polite"></section>
+<aside id="lista" hidden aria-label="Album dei luoghi"><header><h2>Album</h2><p id="quanti"></p><input id="testo" type="search" placeholder="Monumento, città o Paese" aria-label="Cerca un luogo" autocomplete="off"><button class="testo x">Chiudi</button></header><div id="righe"></div></aside>
+<section id="sala" hidden><div><button id="esci" class="testo">Torna al globo</button><b id="titolo"></b></div></section>
+<div id="load"><h2>Dentro<br>il Mondo</h2><p id="stato">Carico il globo</p></div>
+<script type="module" src="js/app.js"></script>
+</body></html>

@@ -1,0 +1,18 @@
+// Camminata su piu' livelli: pavimenti, scale e ostacoli arrivano dal modello. Funziona anche in Node per le prove.
+export function makeNav(J, R = .23) {
+  const cell = 2, idx = L => { const m = new Map(); L.forEach((b, i) => { for (let a = Math.floor((b[0] - .4) / cell); a <= Math.floor((b[2] + .4) / cell); a++) for (let c = Math.floor((b[1] - .4) / cell); c <= Math.floor((b[3] + .4) / cell); c++) { const k = a * 4096 + c; (m.get(k) || m.set(k, []).get(k)).push(b); } }); return (x, z) => m.get(Math.floor(x / cell) * 4096 + Math.floor(z / cell)) || []; };
+  const F = idx(J.floors), P = idx(J.ramps), B = idx(J.block), N = { extraF: [], extraB: [], R };
+  // quota del suolo raggiungibile da "foot"; null = vuoto
+  N.ground = (x, z, foot, up = .5) => { let g = null; const t = y => { if (y <= foot + up && (g === null || y > g)) g = y; };
+    for (const f of F(x, z)) if (x > f[0] - .02 && x < f[2] + .02 && z > f[1] - .02 && z < f[3] + .02) t(f[4]); for (const f of N.extraF) if (f.on && x > f.r[0] && x < f.r[2] && z > f.r[1] && z < f.r[3]) t(f.r[4]);
+    for (const r of P(x, z)) if (x > r[0] - .02 && x < r[2] + .02 && z > r[1] - .05 && z < r[3] + .05) { let k = r[4] ? (z - r[1]) / (r[3] - r[1]) : (x - r[0]) / (r[2] - r[0]); if (r[5] < 0) k = 1 - k; t(r[6] + (r[7] - r[6]) * Math.min(1, Math.max(0, k))); } return g; };
+  const hit = (b, x, z, y) => { if (b[5] < y + .4 || b[4] > y + 1.4) return false; const dx = x - Math.max(b[0], Math.min(x, b[2])), dz = z - Math.max(b[1], Math.min(z, b[3])); return dx * dx + dz * dz < R * R; };
+  N.blocked = (x, z, y) => B(x, z).some(b => hit(b, x, z, y)) || N.extraB.some(b => b.on && hit(b.r, x, z, y));
+  N.step = (x, z, y, nx, nz) => { if (N.blocked(nx, nz, y)) return null; const g = N.ground(nx, nz, y); return g; };
+  // percorso minimo su griglia, usato per le visite guidate
+  N.path = (a, b, s = .25) => { const key = (i, j, y) => i + ',' + j + ',' + Math.round(y * 2.5), S = [Math.round(a[0] / s), Math.round(a[2] / s), a[1]], E = [Math.round(b[0] / s), Math.round(b[2] / s), b[1]]; const open = [[0, 0, ...S, null]], seen = new Map(); let n = 0;
+    const h = (i, j, y) => Math.hypot(i - E[0], j - E[1]) + Math.abs(y - E[2]) * 3; while (open.length && n++ < 150000) { let m = 0; if (open.length > 1) { const o = open[0], l = open.pop(); m = o; if (open.length) { open[0] = l; let q = 0; for (; ;) { let c = 2 * q + 1; if (c >= open.length) break; if (c + 1 < open.length && open[c + 1][0] < open[c][0]) c++; if (open[c][0] >= open[q][0]) break;[open[c], open[q]] = [open[q], open[c]]; q = c; } } } else m = open.pop();
+      const [, g, i, j, y, par] = m, k = key(i, j, y); if (seen.has(k)) continue; const nd = { i, j, y, par }; seen.set(k, nd); if (Math.hypot(i - E[0], j - E[1]) < 1.5 && Math.abs(y - E[2]) < .5) { const o = []; for (let q = nd; q; q = q.par) o.push([q.i * s, q.y, q.j * s]); return o.reverse(); }
+      for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) { let x = i * s, z = j * s, yy = y, ok = true; for (let q = 1; q <= 3; q++) { const X = (i + di * q / 3) * s, Z = (j + dj * q / 3) * s, r = N.step(x, z, yy, X, Z); if (r === null || yy - r > .7) { ok = false; break; } yy = r; x = X; z = Z; } if (!ok || seen.has(key(i + di, j + dj, yy))) continue; let near = 0; const X = (i + di) * s, Z = (j + dj) * s; for (const [e, f] of [[.35, 0], [-.35, 0], [0, .35], [0, -.35]]) if (N.blocked(X + e, Z + f, yy)) near += .35; const G = g + Math.hypot(di, dj) + near; open.push([G + h(i + di, j + dj, yy), G, i + di, j + dj, yy, nd]); let q = open.length - 1; while (q) { const p = q - 1 >> 1; if (open[p][0] <= open[q][0]) break;[open[p], open[q]] = [open[q], open[p]]; q = p; } } } return null; };
+  return N;
+}

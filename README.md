@@ -41,19 +41,19 @@ npm run build     # sito statico pronto da pubblicare in /dist
 - Le email richiedono la variabile segreta RESEND_API_KEY sul Worker: `npx wrangler secret put RESEND_API_KEY` (oppure Dashboard → Workers → giovanniriccoart → Settings → Variables and Secrets).
 - Non inserire mai la chiave Resend nel codice o nel repository. Dopo il deploy, verificare il form con un invio reale.
 
-## Esploratori 3D
+## Dentro il Mondo (esploratori 3D)
 
-Pagine a sé, non collegate dalla home:
+Pagina a sé, non collegata dalla home: `public/mondo/` → https://giovanniriccoart.com/mondo/
 
-- `public/piramide/` → https://giovanniriccoart.com/piramide/
-- `public/shuttle/` → https://giovanniriccoart.com/shuttle/
+Nasce come artefatto Claude "Dentro il Mondo" e contiene tutti i luoghi, compresi Piramide, Shuttle, Himeji e Pompei
+(le vecchie pagine `/piramide/` e `/shuttle/` sono state tolte). Per aggiornarla:
 
-Nascono come artefatti Claude ("Dentro la Grande Piramide", "Dentro lo Shuttle"). Per aggiungerne uno (o aggiornarlo):
-
-1. Copiare i file dell'artefatto in `public/<nome>/`, stessa struttura, percorsi relativi.
-2. La CSP in `public/_headers` blocca CDN, Google Fonts e script inline: togliere la `importmap`, cambiare
-   `from 'three'` in `from '/esploratori-lib/three/three.module.min.js'` e `from 'three/addons/…'` in `from '/esploratori-lib/three/…'`
-   (three 0.180; altri addon vanno copiati lì con lo stesso import), e i font in `/esploratori-lib/fonts/fonts.css`.
-3. Nell'`index.html`: `description`, `canonical`, meta `og:*` e un `og.jpg` 1200×630.
-4. Ogni file deve stare sotto i 25 MB (limite degli asset su Cloudflare Workers).
-5. Commit su `main`: Cloudflare pubblica da solo.
+1. Copiare i file dell'artefatto in `public/mondo/`, stessa struttura, percorsi relativi.
+2. La CSP in `public/_headers` blocca CDN, Google Fonts e script inline: togliere le `importmap`, cambiare
+   `from 'three'` in `from '/esploratori-lib/three/three.module.min.js'`, `from 'three/addons/…'` in `from '/esploratori-lib/three/…'`,
+   `from 'three-mesh-bvh'` in `from '/esploratori-lib/three/three-mesh-bvh.js'` (three 0.180, mesh-bvh 0.9.1),
+   e i font in `/esploratori-lib/fonts/fonts.css`.
+3. `/mondo/*` ha una sua CSP con `frame-src 'self'`, perché i luoghi si aprono in un riquadro dello stesso sito.
+4. Nell'`index.html`: `description`, `canonical`, meta `og:*`; l'anteprima del link è `og.jpg` 1200×630.
+5. Ogni file deve stare sotto i 25 MB (limite degli asset su Cloudflare Workers).
+6. Commit su `main`: Cloudflare pubblica da solo.
