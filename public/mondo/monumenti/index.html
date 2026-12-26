@@ -21,7 +21,7 @@ body{background:var(--ink)}
 #attesa{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%);background:var(--acc);color:var(--ink);padding:14px 20px;font-size:22px;line-height:1;font-weight:700;font-stretch:var(--stretto);white-space:nowrap}
 #finds{z-index:3;inset:0 0 0 auto;width:min(620px,100vw);display:flex}#list{flex:1;overflow-y:auto;padding:34px 40px 60px 48px;user-select:text;-webkit-user-select:text;overscroll-behavior:contain}#fb{--h:250px;margin-bottom:22px}#finds h2{font-size:62px}#finds header p{font-size:21px;font-stretch:75%;color:var(--acc);margin:8px 0 26px;font-weight:500}#finds .x{position:absolute;right:28px;top:16px;z-index:1;background:var(--ink)}
 #list article{display:grid;grid-template-columns:128px minmax(0,1fr);gap:0 22px;padding:20px 0}#list time{grid-row:1/3;font-size:25px;line-height:1;font-weight:700;font-stretch:var(--stretto);color:var(--acc)}#list h3{font-size:27px;line-height:1}#list article p{margin-top:7px}#list article.nota{display:block;margin-top:20px;padding:22px;background:#ffffff1a}
-#load{position:fixed;inset:0;z-index:5;background:var(--ink);display:grid;place-content:center;justify-items:center;gap:26px;transition:opacity .6s;padding:20px}#load.done{opacity:0;pointer-events:none}#load .fb{--h:min(54vh,460px,96vw)}#load .fb.o{--h:min(46vh,400px,70vw)}#load p{font-size:21px;font-stretch:75%}
+#load{position:fixed;inset:0;z-index:5;background:var(--ink);display:grid;place-content:center;justify-items:center;gap:26px;transition:opacity .6s;padding:20px}#load.done{opacity:0;pointer-events:none}#load .fb{--h:min(54vh,460px,96vw)}#load .fb.o{--h:min(46vh,400px,70vw)}#load p{font-size:21px;font-stretch:75%}#load .esci{position:absolute;left:12px;top:calc(6px + env(safe-area-inset-top,0px))}.esci{padding:0 12px}#esci{margin-left:-12px}
 @media(max-width:1180px) and (min-width:821px){#dock{grid-template-columns:auto minmax(0,1fr)}#ctl,#views:empty~#ctl{grid-column:1/-1;grid-row:1}#views{grid-column:1;grid-row:2}#nav{grid-column:2;grid-row:2;justify-self:end}#card{bottom:125px}}
 @media(max-width:820px){#head{padding-left:16px;padding-right:96px;gap:16px}#head h1{font-size:25px}#head p{position:absolute;left:0;right:0;top:100%;padding:12px 18px 34px;font-size:18px;line-height:1.25;background:linear-gradient(color-mix(in srgb,var(--ink) 82%,transparent),transparent)}#hide{right:14px;font-size:18px}#esci{font-size:18px}
 #dock{display:block;padding:11px 0 max(0px,env(safe-area-inset-bottom,0px))}#views{padding:0 18px}#ctl{flex-wrap:wrap;gap:0 24px;padding:0 18px 4px}#ctl .voci{padding:0}#ctl label{flex:1 1 170px}#ctl input{flex:1;width:60px}#nav button{flex:1 1 auto;padding:0 6px;min-height:56px;text-align:center;font-size:22px}
@@ -30,11 +30,12 @@ body{background:var(--ink)}
 </style></head><body>
 <canvas id="gl" aria-label="Scena 3D del monumento"></canvas><div id="velo"></div>
 <div id="tags" class="ui"></div>
-<header id="head" class="ui"><button id="esci" class="testo">Globo</button><h1 id="where"></h1><p id="desc"></p></header><button id="hide" class="testo" title="Nascondi i comandi (H)">Nascondi</button>
+<header id="head" class="ui"><button id="esci" class="testo esci">Globo</button><h1 id="where"></h1><p id="desc"></p></header><button id="hide" class="testo" title="Nascondi i comandi (H)">Nascondi</button>
 <div id="hint" class="ui">Trascina per guardare. W A S D per camminare.</div><div id="joy" class="ui" aria-label="Cammina"><i></i></div>
 <div id="dock" class="ui foglio su"><div id="views" class="voci" aria-label="Punti di vista"></div><div id="ctl"></div><nav id="nav" aria-label="Sezioni"></nav></div>
 <section id="card" class="ui foglio" hidden aria-live="polite"><h2 id="ch"></h2><p id="cp"></p><button class="testo x">Chiudi</button></section><div id="attesa" hidden>Costruisco l’altra epoca</div>
 <aside id="finds" class="ui foglio sx" hidden><button class="testo x">Chiudi</button><div id="list"><header><span id="fb"></span><h2 id="fh"></h2><p id="fp"></p></header></div></aside>
-<div id="load"><p>Costruisco il monumento</p></div>
+<div id="load"><p>Costruisco il monumento</p><button class="testo esci">Globo</button></div>
+<script src="esci.js"></script>
 <script type="module" src="motore.js"></script>
 </body></html>

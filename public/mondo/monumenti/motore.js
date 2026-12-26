@@ -7,7 +7,6 @@ import { bollo, vesti } from '../js/bolli.js';
 const $ = i => document.getElementById(i), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }, V3 = THREE.Vector3, PI = Math.PI, clamp = (x, a, b) => Math.min(b, Math.max(a, x)), sm = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const id = (location.hash.slice(1) || 'colosseo').replace(/[^a-z0-9]/g, ''), calmo = matchMedia('(prefers-reduced-motion:reduce)').matches, stretto = () => innerWidth <= 820;
 vesti(document.documentElement, id); $('load').prepend(bollo(id)); const L = (await import(`./luoghi/${id}.js`)).default; document.title = L.nome; { const f = bollo(id, [L.nome, L.fasi?.[0]?.n === 'Oggi' ? '' : L.fasi?.[0]?.n || ''], L.luogo?.split(',')[0]); $('load').firstChild.replaceWith(f); }
-if (parent !== self) $('esci').onclick = () => parent.postMessage('mondo:esci', '*'); else $('esci').hidden = true;
 const respiro = () => new Promise(r => setTimeout(r, 30)); await respiro();
 const fasi = L.fasi || [{ n: 'Oggi' }], C = { az: 30, el: 18, d: 200, y: 10, min: 15, ...L.cam }; C.max ||= C.d * 2.2;
 const ren = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, powerPreference: 'high-performance' }); ren.toneMapping = THREE.ACESFilmicToneMapping; ren.localClippingEnabled = true; ren.shadowMap.enabled = true; ren.shadowMap.type = THREE.PCFShadowMap; ren.shadowMap.autoUpdate = false;

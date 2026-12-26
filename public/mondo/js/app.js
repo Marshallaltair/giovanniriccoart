@@ -75,11 +75,14 @@ function entra(m, l) {
   if (nuovo) { conta(); striscia(); if (mio) { const t = timbro(id, citta(l)); t.classList.add('batte'); mio.append(t); } }
   setTimeout(() => {
     const [c, h] = m.apri.split('#'), f = el('iframe'); f.src = c + '/index.html' + (h ? '#' + h : ''); f.title = m.n; f.allow = 'fullscreen; autoplay'; f.onload = () => f.focus();
-    vesti($('sala'), id); $('sala').firstElementChild.hidden = !!h; $('titolo').textContent = m.n; $('sala').append(f); $('sala').hidden = false; if (!h) $('esci').focus();
+    vesti($('sala'), id); $('sala').firstElementChild.hidden = !!h; $('titolo').textContent = m.n; $('sala').append(f); $('sala').hidden = false; if (!h) $('esci').focus(); try { history.pushState({ dentro: id }, ''); } catch {}   // il tasto indietro del telefono torna al globo
   }, nuovo && !calmo ? 620 : 0);
 }
 const fuori = () => { $('sala').querySelector('iframe')?.remove(); $('sala').hidden = true; dentro = false; };
-$('esci').onclick = fuori; addEventListener('message', e => { if (e.data === 'mondo:esci' && e.source === $('sala').querySelector('iframe')?.contentWindow) fuori(); });
+// Safari (e ogni browser su iPhone) non riconosce e.source come la finestra del riquadro: basta il messaggio, che può solo chiudere
+const esci = () => { if (!dentro) return; fuori(); if (history.state?.dentro) history.back(); };
+$('esci').onclick = esci; addEventListener('message', e => { if (e.data === 'mondo:esci') esci(); });
+addEventListener('popstate', () => { if (dentro && !history.state?.dentro) fuori(); }); if (history.state?.dentro) history.replaceState(null, '');
 
 /* ---------- striscia di bolli, in ordine di tempo ---------- */
 let zonaOra = 'mondo'; const inFila = LUOGHI.flatMap(l => l.m.map(m => ({ l, m }))).sort((a, b) => a.m.anno - b.m.anno);
