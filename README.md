@@ -57,3 +57,11 @@ Nasce come artefatto Claude "Dentro il Mondo" e contiene tutti i luoghi, compres
 4. Nell'`index.html`: `description`, `canonical`, meta `og:*`; l'anteprima del link è `og.jpg` 1200×630.
 5. Ogni file deve stare sotto i 25 MB (limite degli asset su Cloudflare Workers).
 6. Commit su `main`: Cloudflare pubblica da solo.
+
+## Dentro la moto (esploratore 3D)
+
+Pagina a sé, non collegata dalla home: `public/moto/` → https://giovanniriccoart.com/moto/
+
+Nasce dall'artefatto Claude "Dentro la moto". Si aggiorna come `/mondo/` (stessi passi 1, 2, 4, 5, 6), con due differenze:
+usa la CSP generale del sito, senza riquadri, e il font Barlow sta in `public/moto/font/`.
+In più usa `geometries/RoundedBoxGeometry.js` e `utils/BufferGeometryUtils.js` di three 0.180 in `/esploratori-lib/three/`.
