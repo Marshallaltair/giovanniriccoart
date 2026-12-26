@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Dentro l’automobile</title>
+<meta name="description" content="Cinque auto tagliate a metà in 3D: benzina, metano, elettrica, idrogeno e Formula 1. Motore, cambio, batteria, pila a combustibile, freni e sensori in movimento, e poi la guidi tu.">
+<link rel="canonical" href="https://giovanniriccoart.com/auto/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:title" content="Dentro l’automobile"><meta property="og:description" content="Cinque auto tagliate a metà in 3D: benzina, metano, elettrica, idrogeno e Formula 1. Motore, cambio, batteria, pila a combustibile, freni e sensori in movimento, e poi la guidi tu.">
+<meta property="og:url" content="https://giovanniriccoart.com/auto/"><meta property="og:image" content="https://giovanniriccoart.com/auto/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="font/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(font/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(font/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(font/barlow-latin-600-normal.woff2) format("woff2")}
+/* sala prove in grafite, vernice gialla, rosso di sezione come accento */
+:root{color-scheme:dark;--bg:#202326;--paper:#f3f2ee;--ink:#17191b;--or:#d8321f;--gr:#2f9e5c;--w:#f5f6f6;--pan:#121416e6}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--w);font:400 16px/1.42 Barlow,"DIN Alternate","Helvetica Neue",Arial,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}[hidden]{display:none!important}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#gl:active{cursor:grabbing}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body data-mode="video" data-k="g">
+<canvas id="gl" aria-label="Auto in sezione, scena 3D"></canvas>
+<style>
+#top{position:fixed;inset:0 0 auto 0;padding:14px 16px 0;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;pointer-events:none}#top>*{pointer-events:auto}
+#top h1{margin:0;font-weight:600;font-size:clamp(24px,3vw,36px);line-height:1.05;letter-spacing:-.01em;margin-right:auto}
+.sw{display:flex;gap:2px;background:var(--pan);border-radius:8px;padding:3px}.sw button{min-height:40px;padding:0 15px;border-radius:6px;font-weight:500}.sw [aria-pressed=true]{background:var(--paper);color:var(--ink)}
+#hud{position:fixed;right:16px;top:74px;display:flex;gap:20px;background:#121416b8;border-radius:8px;padding:7px 13px 8px;text-align:right;pointer-events:none;font-size:14px;line-height:1.15;color:#c3c9cd;text-shadow:0 1px 6px #000a}#hud b{display:block;font-weight:600;font-size:26px;line-height:1;color:var(--w);font-variant-numeric:tabular-nums}
+#kind{overflow-x:auto;scrollbar-width:none;max-width:100%}#kind button{flex:none}.sm{display:none}#busy{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);background:var(--paper);color:var(--ink);font-weight:600;padding:12px 20px;border-radius:8px}
+#aeb{position:fixed;left:50%;top:140px;transform:translateX(-50%);background:var(--or);color:#fff;font-weight:600;padding:8px 14px;border-radius:6px;white-space:nowrap}
+#tags button{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden}#tags i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #0008}
+#tags span{position:absolute;left:0;top:0;white-space:nowrap;font-size:14px;line-height:20px;font-weight:500;padding:3px 9px;border-radius:5px;background:#121416d9;color:#fff}#tags span::after{content:"";position:absolute;inset:-8px -2px}#tags .on span,#tags button:hover span{background:var(--paper);color:var(--ink)}#tags .on i{background:var(--or)}
+</style>
+<header id="top"><h1>Dentro l’automobile</h1><div id="kind" class="sw" role="group" aria-label="Tipo di auto"><button data-k="g" aria-pressed="true">Benzina</button><button data-k="m" aria-pressed="false">Metano</button><button data-k="e" aria-pressed="false">Elettrica</button><button data-k="h" aria-pressed="false">Idrogeno</button><button data-k="f" aria-pressed="false" aria-label="Formula 1"><span class="lg">Formula 1</span><span class="sm">F1</span></button></div><div class="sw" role="group" aria-label="Modalità"><button id="mvid" aria-pressed="true">Video</button><button id="mdrv" aria-pressed="false">Guida tu</button></div></header>
+<div id="hud"><span><b id="hv">0</b>km/h</span><span><b id="h1">0</b><span id="hl1">giri/min</span></span><span><b id="h2">N</b><span id="hl2">marcia</span></span></div>
+<div id="busy" role="status" hidden>Monto l’auto</div><div id="aeb" hidden>Frenata automatica</div><div id="tags"></div>
+<style>
+#panel{position:fixed;left:0;right:0;bottom:0;background:var(--pan);padding:14px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+#hd{display:flex;align-items:baseline;gap:12px}#hd h2{margin:0;font-weight:600;font-size:22px;line-height:1.15;flex:1}#n{font-size:14px;color:#b4bbc0}
+#tx{margin:6px 0 0;font-size:16px;line-height:1.38;color:#e3e6e7;max-width:64ch}
+#extra{margin-top:10px}.ph,.cy,.gr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.ph b{font-weight:500;font-size:clamp(12px,3.35vw,13.5px);text-align:center;padding:7px 2px;border-radius:5px;background:#ffffff14;color:#c9ced1}.ph b.on{background:var(--paper);color:var(--ink)}.ph b.on:nth-child(3){background:var(--or);color:#fff}
+.crk{display:block;font-size:14px;color:#c3c9cd;margin-top:8px}input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--or);display:block;touch-action:none}
+.cy div{font-size:13px;color:#b4bbc0;background:#ffffff10;border-radius:5px;padding:6px 7px;line-height:1.2}.cy b{display:block;font-weight:500;font-size:clamp(11.5px,3.2vw,13.5px);color:#fff}.cy .on{background:var(--or);color:#fff}
+.gr{grid-template-columns:repeat(6,1fr)}.gr.two{grid-template-columns:1fr 1fr}.gr.g3{grid-template-columns:repeat(3,1fr)}.gr.g9{grid-template-columns:repeat(8,1fr) 1.6fr}.gr button.sel{box-shadow:inset 0 -3px 0 var(--or)}.gr button{background:#ffffff14;border-radius:5px;min-height:46px;font-size:14px;line-height:1.15;padding:4px}.gr b{display:block;font-weight:600;font-size:16px}.gr .on{background:var(--paper);color:var(--ink)}
+#wv{width:100%;height:54px;display:block;background:#0006;border-radius:5px}
+.rb,.en{display:grid;grid-template-columns:68px 1fr 116px;gap:10px;align-items:center;font-size:15px;min-height:28px}.en{grid-template-columns:68px 1fr 62px;color:#b9c0c4}.en.on{color:#fff}.rb i,.en i{position:relative;height:14px;background:#ffffff1c;border-radius:3px;overflow:hidden}.rb u,.en u{position:absolute;inset:0 auto 0 0;background:#8b9398}.en.on u{background:var(--or)}.en s{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(115deg,#ffffff80 0 2px,#0000 2px 5px)}.rb b,.en b{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}.src{margin:4px 0 0;font-size:13px;color:#aab1b6}
+#seg{display:flex;gap:3px;margin:8px -2px 0}#seg button{flex:1;height:26px;display:grid;align-items:center}#seg i{display:block;height:4px;border-radius:2px;background:#ffffff33;overflow:hidden}#seg u{display:block;height:100%;width:0;background:#fff}#seg .cur i{height:7px}#seg .cur u{background:var(--or)}
+#ctl{display:flex;align-items:center;gap:4px}#ctl button{min-width:44px;height:44px;border-radius:8px;display:grid;place-items:center;font-size:14px;font-weight:500}#ctl svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#play{background:var(--paper);color:var(--ink);width:56px}#play svg{stroke:none}#ctl .sp{flex:1}#ctl [aria-pressed=true]{background:#ffffff26;color:#fff}#ctl [aria-pressed=false]{color:#aeb5ba}#slow{display:block!important;padding:0 8px;line-height:1.1;font-size:15px!important}#slow small{display:block;font-size:12.5px;font-weight:400;color:#aeb5ba}
+[data-mode=free] .vid,[data-mode=video] .fre{display:none!important}
+#sys{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}#sys button{flex:none;min-height:42px;padding:0 13px;border-radius:7px;background:#ffffff14;font-weight:500;font-size:15px}#sys [aria-pressed=true]{background:var(--paper);color:var(--ink)}
+#drv{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:12px;align-items:end;margin-top:12px}#drv .pd{height:84px;padding:0 4px;border-radius:10px;background:linear-gradient(#53595e,#33383c);font-weight:600;font-size:15px;touch-action:none;position:relative;transition:transform .08s}#drv .pd.on{transform:translateY(4px) scale(.985);background:var(--or)}#drv label{font-size:14px;color:#c3c9cd;text-align:center}
+#card{position:fixed;left:12px;right:12px;bottom:calc(100% + 0px);background:var(--paper);color:var(--ink);border-radius:10px;padding:13px 50px 14px 16px}#panel{--x:0}#card h3{margin:0;font-weight:600;font-size:19px;line-height:1.15}#card p{margin:4px 0 0;font-size:16px;line-height:1.36}#cardx{position:absolute;right:4px;top:4px;width:44px;height:44px;font-size:24px}
+#cw{position:absolute;left:0;right:0;top:0;height:0}#cw #card{position:absolute;bottom:10px}
+@media(min-width:900px){#panel{left:20px;right:auto;bottom:20px;width:430px;border-radius:12px;padding:18px 18px 12px}#hud{top:78px;right:20px}#top{padding:18px 20px 0}#hd h2{font-size:27px}.sw button{min-height:42px}}
+@media(max-width:560px){#top h1{font-size:21px}#top{gap:8px;padding-top:12px;justify-content:space-between}#kind{order:3;flex-basis:100%}#kind button{flex:1 0 auto}.lg{display:none}.sm{display:inline}.sw button{padding:0 10px;min-height:40px;font-size:15px}#hud{left:16px;right:16px;justify-content:space-between;text-align:left}#hud b{font-size:22px}#aeb{top:172px}#tx{font-size:15.5px}}
+@media(max-height:560px){#tx{font-size:14px}#panel{padding-top:8px}}
+#load{position:fixed;inset:0;background:var(--bg);display:grid;place-content:center;gap:12px;text-align:center;transition:opacity .7s;padding:24px}#load.done{opacity:0;pointer-events:none}#load h2{margin:0;font-weight:600;font-size:36px;line-height:1.05}#load p{margin:0;color:#c3c9cd}#load div{width:min(300px,70vw);height:4px;border-radius:2px;background:#ffffff26;margin:4px auto 0;overflow:hidden}#bar{display:block;height:100%;width:4%;background:var(--or)}
+</style>
+<section id="panel" aria-live="off"><div id="cw"><div id="card" hidden><h3 id="cardt"></h3><p id="cardp"></p><button id="cardx" aria-label="Chiudi">×</button></div></div>
+<div class="vid"><div id="hd"><h2 id="ti"></h2><span id="n"></span></div><p id="tx"></p></div><div id="extra" hidden></div>
+<div class="vid"><div id="seg"></div></div>
+<div class="fre"><div id="sys"></div><div id="drv"><button id="brk" class="pd">Freno</button><label>Sterzo<input id="str" type="range" min="-100" max="100" value="0"></label><button id="gas" class="pd">Acceleratore</button></div></div>
+<div id="ctl"><button id="prev" class="vid" aria-label="Capitolo precedente"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button id="play" class="vid" aria-label="Pausa"></button><button id="next" class="vid" aria-label="Capitolo successivo"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><span class="sp"></span><button id="slow" aria-label="Velocità dell’animazione"><span>1×</span><small>rallenti <span id="hs">30×</span></small></button><button id="voc" class="vid" aria-pressed="false" aria-label="Voce narrante" title="Voce narrante"><svg viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-4 4v-4H4z"/><path d="M8.500 9.300h7M8.500 12h4.500"/></svg></button><button id="snd" aria-pressed="false" aria-label="Suono del motore" title="Suono del motore"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 010 7M19 6a8.500 8.500 0 010 12"/></svg></button></div></section>
+<div id="load"><h2>Dentro l’automobile</h2><p id="pct">Preparo l’officina</p><div><span id="bar"></span></div></div>
+<script src="js/avviso.js"></script>
+<script type="module" src="js/app.js"></script>
+</body></html>

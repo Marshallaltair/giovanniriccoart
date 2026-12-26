@@ -66,6 +66,13 @@ Nasce dall'artefatto Claude "Dentro la moto". Si aggiorna come `/mondo/` (stessi
 usa la CSP generale del sito, senza riquadri, e il font Barlow sta in `public/moto/font/`.
 In più usa `geometries/RoundedBoxGeometry.js` e `utils/BufferGeometryUtils.js` di three 0.180 in `/esploratori-lib/three/`.
 
+## Dentro l'automobile (esploratore 3D)
+
+Pagina a sé, non collegata dalla home: `public/auto/` → https://giovanniriccoart.com/auto/
+
+Nasce dall'artefatto Claude "Dentro l'automobile". Si aggiorna come `/moto/`: stessa CSP generale, stesse librerie in
+`/esploratori-lib/three/`, font Barlow in `public/auto/font/`.
+
 ## Hooligans (gioco)
 
 Pagina a sé, non collegata dalla home e non indicizzata: `public/hooligans/` → https://giovanniriccoart.com/hooligans/
