@@ -46,7 +46,7 @@ npm run build     # sito statico pronto da pubblicare in /dist
 Pagina a sé, non collegata dalla home: `public/mondo/` → https://giovanniriccoart.com/mondo/
 
 Nasce come artefatto Claude "Dentro il Mondo" e contiene tutti i luoghi, compresi Piramide, Shuttle, Himeji e Pompei
-(le vecchie pagine `/piramide/` e `/shuttle/` sono state tolte). Per aggiornarla:
+(le vecchie pagine `/piramide/` e `/shuttle/` sono state tolte: `public/_redirects` porta qui i loro indirizzi). Per aggiornarla:
 
 1. Copiare i file dell'artefatto in `public/mondo/`, stessa struttura, percorsi relativi.
 2. La CSP in `public/_headers` blocca CDN, Google Fonts e script inline: togliere le `importmap`, cambiare

@@ -1,0 +1,5 @@
+# Vecchi esploratori 3D, ora dentro /mondo/
+/piramide /mondo/ 302
+/piramide/* /mondo/ 302
+/shuttle /mondo/ 302
+/shuttle/* /mondo/ 302
