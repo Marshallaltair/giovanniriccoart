@@ -36,9 +36,24 @@ async function contact(request, env) {
   return json({ error: 'Email service failed', status: r.status, reason }, 502)
 }
 
+// Video del gioco: Safari chiede i filmati a pezzi (Range) e gli static assets di Cloudflare non lo supportano
+async function video(request, env) {
+  const r = await env.ASSETS.fetch(new Request(request.url))
+  if (!r.ok || !(r.headers.get('Content-Type') || '').startsWith('video/')) return new Response('Not found', { status: 404 })
+  const buf = await r.arrayBuffer(), size = buf.byteLength
+  const h = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=86400', 'X-Robots-Tag': 'noindex, nofollow' }
+  const m = /^bytes=(\d*)-(\d*)$/.exec((request.headers.get('Range') || '').trim())
+  if (!m || (!m[1] && !m[2])) return new Response(buf, { headers: h })
+  const a = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]))
+  const b = m[1] && m[2] ? Math.min(size - 1, Number(m[2])) : size - 1
+  if (a > b || a >= size) return new Response(null, { status: 416, headers: { ...h, 'Content-Range': `bytes */${size}` } })
+  return new Response(new Uint8Array(buf, a, b - a + 1), { status: 206, headers: { ...h, 'Content-Range': `bytes ${a}-${b}/${size}` } })
+}
+
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url)
+    if (pathname.startsWith('/hooligans/assets/') && pathname.endsWith('.mp4')) return video(request, env)
     if (pathname === '/api/contact') return contact(request, env)
     if (pathname.startsWith('/api/')) return json({ error: 'Not found' }, 404)
     return env.ASSETS.fetch(request)

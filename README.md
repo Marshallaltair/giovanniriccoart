@@ -65,3 +65,10 @@ Pagina a sé, non collegata dalla home: `public/moto/` → https://giovanniricco
 Nasce dall'artefatto Claude "Dentro la moto". Si aggiorna come `/mondo/` (stessi passi 1, 2, 4, 5, 6), con due differenze:
 usa la CSP generale del sito, senza riquadri, e il font Barlow sta in `public/moto/font/`.
 In più usa `geometries/RoundedBoxGeometry.js` e `utils/BufferGeometryUtils.js` di three 0.180 in `/esploratori-lib/three/`.
+
+## Hooligans (gioco)
+
+Pagina a sé, non collegata dalla home e non indicizzata: `public/hooligans/` → https://giovanniriccoart.com/hooligans/
+
+- È la versione compilata dell'artefatto Claude "Hooligans": i file in `js/` non si modificano a mano, si rigenerano e si sostituiscono tutti insieme.
+- Ha una sua CSP in `public/_headers`. Il video d'intro passa da `worker/index.js`, perché Safari chiede i filmati a pezzi.
